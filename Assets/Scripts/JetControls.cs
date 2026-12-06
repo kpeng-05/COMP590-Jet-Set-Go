@@ -4,9 +4,12 @@ using UnityEngine;
 
 public class JetControls : MonoBehaviour
 {
-    [SerializeField] private GameObject joystick;
+    [SerializeField] private GameObject rightJoystick;
+    [SerializeField] private GameObject leftJoystick;
     [SerializeField] private float thrustFactor = 100;
     [SerializeField] private float yawFactor = 25;
+    [SerializeField] private float pitchFactor = 25;
+    [SerializeField] private float rollFactor = 25;
 
     private Rigidbody jet;
     private float forwardThrust;
@@ -21,12 +24,17 @@ public class JetControls : MonoBehaviour
         jet = GetComponent<Rigidbody>();
         forwardThrust = 0;
         yawAngle = 0;
+        pitchAngle = 0;
+        rollAngle = 0;
     }
 
     void Update()
     {
-        forwardThrust = Mathf.DeltaAngle(0f, joystick.transform.localEulerAngles.x);
-        yawAngle = Mathf.DeltaAngle(0f, joystick.transform.localEulerAngles.z);
+        forwardThrust = Mathf.DeltaAngle(0f, leftJoystick.transform.localEulerAngles.x);
+        yawAngle = Mathf.DeltaAngle(0f, leftJoystick.transform.localEulerAngles.z);
+
+        pitchAngle = Mathf.DeltaAngle(0f, rightJoystick.transform.localEulerAngles.z);
+        rollAngle = Mathf.DeltaAngle(0f, rightJoystick.transform.localEulerAngles.x);
     }
 
     // Update is called once per frame
@@ -39,6 +47,9 @@ public class JetControls : MonoBehaviour
         jet.AddForce(transform.forward * forwardThrust * thrustFactor, ForceMode.Force);
 
         Quaternion yawRotation = Quaternion.Euler(0f, yawAngle * yawFactor * Time.fixedDeltaTime, 0f);
-        jet.MoveRotation(jet.rotation * yawRotation);
+        Quaternion pitchRotation = Quaternion.Euler(pitchAngle * pitchFactor * Time.fixedDeltaTime, 0f, 0f);
+        Quaternion rollRotation = Quaternion.Euler(0f, 0f, rollAngle * rollFactor * Time.fixedDeltaTime);
+
+        jet.MoveRotation(jet.rotation * yawRotation * pitchRotation * rollRotation);
     }
 }
