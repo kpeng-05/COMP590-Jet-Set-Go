@@ -35,10 +35,10 @@ public class JetControls : MonoBehaviour
     void Update()
     {
         forwardThrust = Mathf.DeltaAngle(0f, leftJoystick.transform.localEulerAngles.x);
-        yawAngle = Mathf.DeltaAngle(0f, leftJoystick.transform.localEulerAngles.z);
+        // yawAngle = Mathf.DeltaAngle(0f, leftJoystick.transform.localEulerAngles.z);
 
-        pitchAngle = Mathf.DeltaAngle(0f, rightJoystick.transform.localEulerAngles.z);
-        rollAngle = Mathf.DeltaAngle(0f, rightJoystick.transform.localEulerAngles.x);
+        // pitchAngle = Mathf.DeltaAngle(0f, rightJoystick.transform.localEulerAngles.z);
+        // rollAngle = Mathf.DeltaAngle(0f, rightJoystick.transform.localEulerAngles.x);
     }
 
     // Update is called once per frame
