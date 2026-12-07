@@ -56,10 +56,10 @@ public class JetControllers : MonoBehaviour
 
         // Keep the same initial axis mapping as JetControls:
         // left X = thrust, left Z = yaw, right Z = pitch, right X = roll.
-        forwardThrust = MapAngle(leftAngles.x, invertThrust);
-        yawInput = MapAngle(leftAngles.z, invertYaw);
-        pitchInput = MapAngle(rightAngles.z, invertPitch);
-        rollInput = MapAngle(rightAngles.x, invertRoll);
+        forwardThrust = MapAngle(leftAngles.z, invertThrust);
+        yawInput = MapAngle(leftAngles.x, invertYaw);
+        pitchInput = MapAngle(rightAngles.x, invertPitch);
+        rollInput = MapAngle(rightAngles.z, invertRoll);
     }
 
     private void FixedUpdate()
