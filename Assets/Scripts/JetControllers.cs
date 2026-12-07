@@ -4,10 +4,23 @@ using UnityEngine;
 [RequireComponent(typeof(Rigidbody))]
 public class JetControllers : MonoBehaviour
 {
+    private enum ControllerAngleAxis
+    {
+        X,
+        Y,
+        Z
+    }
+
     [Header("Tracked controller transforms")]
     [SerializeField] private Transform trackingSpace;
     [SerializeField] private Transform leftController;
     [SerializeField] private Transform rightController;
+
+    [Header("Controller input axes")]
+    [SerializeField] private ControllerAngleAxis thrustAxis = ControllerAngleAxis.Z;
+    [SerializeField] private ControllerAngleAxis yawAxis = ControllerAngleAxis.X;
+    [SerializeField] private ControllerAngleAxis pitchAxis = ControllerAngleAxis.X;
+    [SerializeField] private ControllerAngleAxis rollAxis = ControllerAngleAxis.Z;
 
     [Header("Angle to input")]
     [SerializeField, Range(1f, 90f)] private float maxTiltDegrees = 25f;
@@ -54,12 +67,14 @@ public class JetControllers : MonoBehaviour
         Vector3 leftAngles = ReadRelativeAngles(leftController, leftNeutralRotation);
         Vector3 rightAngles = ReadRelativeAngles(rightController, rightNeutralRotation);
 
-        // Keep the same initial axis mapping as JetControls:
-        // left X = thrust, left Z = yaw, right Z = pitch, right X = roll.
-        forwardThrust = MapAngle(leftAngles.z, invertThrust);
-        yawInput = MapAngle(leftAngles.x, invertYaw);
-        pitchInput = MapAngle(rightAngles.x, invertPitch);
-        rollInput = MapAngle(rightAngles.z, invertRoll);
+        // Default axes are set for the observed Quest controller orientation.
+        // The axis selectors let this be adjusted per rig without changing code.
+        // Keep thrust in degrees so thrustFactor retains the previous scale
+        // (force per degree) used by JetControls.
+        forwardThrust = MapAngle(AngleOnAxis(leftAngles, thrustAxis), invertThrust) * maxTiltDegrees;
+        yawInput = MapAngle(AngleOnAxis(leftAngles, yawAxis), invertYaw);
+        pitchInput = MapAngle(AngleOnAxis(rightAngles, pitchAxis), invertPitch);
+        rollInput = MapAngle(AngleOnAxis(rightAngles, rollAxis), invertRoll);
     }
 
     private void FixedUpdate()
@@ -109,6 +124,19 @@ public class JetControllers : MonoBehaviour
     private Quaternion RotationInTrackingSpace(Transform controller)
     {
         return Quaternion.Inverse(trackingSpace.rotation) * controller.rotation;
+    }
+
+    private float AngleOnAxis(Vector3 angles, ControllerAngleAxis axis)
+    {
+        switch (axis)
+        {
+            case ControllerAngleAxis.X:
+                return angles.x;
+            case ControllerAngleAxis.Y:
+                return angles.y;
+            default:
+                return angles.z;
+        }
     }
 
     private float MapAngle(float angle, bool invert)

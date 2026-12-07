@@ -3812,6 +3812,10 @@ MonoBehaviour:
   trackingSpace: {fileID: 219270911}
   leftController: {fileID: 187562745}
   rightController: {fileID: 1112210080}
+  thrustAxis: 2
+  yawAxis: 0
+  pitchAxis: 0
+  rollAxis: 2
   maxTiltDegrees: 60.4
   deadZoneDegrees: 2
   calibrateOnStart: 1
