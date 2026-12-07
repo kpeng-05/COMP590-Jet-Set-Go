@@ -100,7 +100,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f647cc0545697264a9878224faada6d5, type: 3}
   m_Name: MetaQuestFeature Android
   m_EditorClassIdentifier: Unity.XR.OpenXR.Features.MetaQuestSupport::UnityEngine.XR.OpenXR.Features.MetaQuestSupport.MetaQuestFeature
-  m_enabled: 1
+  m_enabled: 0
   nameUi: Meta Quest Support
   version: 1.0.0
   featureIdInternal: com.unity.openxr.feature.metaquest
@@ -565,7 +565,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: feeef8d85de8db242bdda70cc7ff5acd, type: 3}
   m_Name: OculusTouchControllerProfile Android
   m_EditorClassIdentifier: Unity.XR.OpenXR::UnityEngine.XR.OpenXR.Features.Interactions.OculusTouchControllerProfile
-  m_enabled: 1
+  m_enabled: 0
   nameUi: Oculus Touch Controller Profile
   version: 0.0.1
   featureIdInternal: com.unity.openxr.feature.input.oculustouch
@@ -876,7 +876,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c4b862ee14fb479fbfe5fffe655d3ed3, type: 3}
   m_Name: MetaQuestTouchProControllerProfile Android
   m_EditorClassIdentifier: Unity.XR.OpenXR::UnityEngine.XR.OpenXR.Features.Interactions.MetaQuestTouchProControllerProfile
-  m_enabled: 1
+  m_enabled: 0
   nameUi: Meta Quest Touch Pro Controller Profile
   version: 0.0.1
   featureIdInternal: com.unity.openxr.feature.input.metaquestpro
@@ -1010,7 +1010,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2b7365b139f7aec43b23d26b7a48b5a6, type: 3}
   m_Name: MetaQuestTouchPlusControllerProfile Android
   m_EditorClassIdentifier: Unity.XR.OpenXR::UnityEngine.XR.OpenXR.Features.Interactions.MetaQuestTouchPlusControllerProfile
-  m_enabled: 1
+  m_enabled: 0
   nameUi: Meta Quest Touch Plus Controller Profile
   version: 0.0.1
   featureIdInternal: com.unity.openxr.feature.input.metaquestplus
@@ -1679,38 +1679,38 @@ MonoBehaviour:
   m_Name: Standalone
   m_EditorClassIdentifier: Unity.XR.OpenXR::UnityEngine.XR.OpenXR.OpenXRSettings
   features:
-  - {fileID: -5568388204371782919}
-  - {fileID: 7514782095648209395}
-  - {fileID: 5345518225795258551}
-  - {fileID: -2928700571147787319}
-  - {fileID: 4149344359053485041}
-  - {fileID: 3435309548109098718}
-  - {fileID: -5283108444923143769}
-  - {fileID: -4767634839471245804}
-  - {fileID: 1655598809483064241}
-  - {fileID: 1260662082874848905}
-  - {fileID: -6766178087074616735}
-  - {fileID: 2934615309290539346}
-  - {fileID: -5638658974151197382}
-  - {fileID: 1778726565140183266}
-  - {fileID: 7882942268783101046}
-  - {fileID: -1273413190502314537}
-  - {fileID: -6741120389743113336}
   - {fileID: -3737410805625948089}
-  - {fileID: 9191576834493270027}
-  - {fileID: 7285214268318937396}
-  - {fileID: 2541822071540173757}
-  - {fileID: 5370892631928963395}
-  - {fileID: -1121919472148787839}
+  - {fileID: 5345518225795258551}
+  - {fileID: 3435309548109098718}
   - {fileID: -5562321660703717815}
-  - {fileID: -5650730204017704465}
-  - {fileID: 2081966714885009926}
-  - {fileID: 3466401236475891137}
-  - {fileID: 4923083971822798153}
-  - {fileID: -132453837487336766}
-  - {fileID: -4170589941986754970}
   - {fileID: 6965537885108711713}
+  - {fileID: -5650730204017704465}
+  - {fileID: -6741120389743113336}
+  - {fileID: -6766178087074616735}
+  - {fileID: 2541822071540173757}
+  - {fileID: 2934615309290539346}
+  - {fileID: 1655598809483064241}
+  - {fileID: 4149344359053485041}
+  - {fileID: 9191576834493270027}
+  - {fileID: 7882942268783101046}
   - {fileID: -8568512122072197549}
+  - {fileID: 5370892631928963395}
+  - {fileID: -5283108444923143769}
+  - {fileID: 1260662082874848905}
+  - {fileID: 2081966714885009926}
+  - {fileID: 4923083971822798153}
+  - {fileID: -4170589941986754970}
+  - {fileID: 3466401236475891137}
+  - {fileID: 7285214268318937396}
+  - {fileID: -1273413190502314537}
+  - {fileID: 7514782095648209395}
+  - {fileID: -2928700571147787319}
+  - {fileID: -132453837487336766}
+  - {fileID: 1778726565140183266}
+  - {fileID: -5568388204371782919}
+  - {fileID: -5638658974151197382}
+  - {fileID: -4767634839471245804}
+  - {fileID: -1121919472148787839}
   customLoaderName: 
   m_renderMode: 1
   m_latencyOptimization: 0
