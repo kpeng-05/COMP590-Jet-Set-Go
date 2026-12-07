@@ -2830,7 +2830,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &1336696590
 Transform:
   m_ObjectHideFlags: 0
@@ -3723,6 +3723,7 @@ GameObject:
   - component: {fileID: 1755020126}
   - component: {fileID: 1755020128}
   - component: {fileID: 1755020127}
+  - component: {fileID: 1755020129}
   m_Layer: 0
   m_Name: Jet
   m_TagString: Untagged
@@ -3782,7 +3783,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1755020125}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3f2c46ad078603b4db8f96b781a6d424, type: 3}
   m_Name: 
@@ -3796,6 +3797,32 @@ MonoBehaviour:
   leftAileron: {fileID: 0}
   rightAileron: {fileID: 0}
   aileronRotationFactor: 1
+--- !u!114 &1755020129
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1755020125}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7e28e6038c24136a2b0a4e437ba9d51, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::JetControllers
+  trackingSpace: {fileID: 219270911}
+  leftController: {fileID: 187562745}
+  rightController: {fileID: 1112210080}
+  maxTiltDegrees: 60.4
+  deadZoneDegrees: 2
+  calibrateOnStart: 1
+  invertThrust: 0
+  invertYaw: 0
+  invertPitch: 0
+  invertRoll: 0
+  thrustFactor: 100
+  yawFactor: 25
+  pitchFactor: 25
+  rollFactor: 25
 --- !u!1 &2080110699
 GameObject:
   m_ObjectHideFlags: 0
