@@ -11,6 +11,10 @@ public class JetControls : MonoBehaviour
     [SerializeField] private float pitchFactor = 25;
     [SerializeField] private float rollFactor = 25;
 
+    [SerializeField] private GameObject leftAileron;
+    [SerializeField] private GameObject rightAileron;
+    [SerializeField] private float aileronRotationFactor = 1f;
+
     private Rigidbody jet;
     private float forwardThrust;
     private float yawAngle;
@@ -39,12 +43,12 @@ public class JetControls : MonoBehaviour
 
     // Update is called once per frame
     void FixedUpdate()
-    {
+    {        
         // Play around with clamps here if you can test
 
         //
         
-        jet.AddForce(transform.forward * forwardThrust * thrustFactor, ForceMode.Force);
+        jet.AddForce(forwardThrust * thrustFactor * transform.forward, ForceMode.Force);
 
         Quaternion yawRotation = Quaternion.Euler(0f, yawAngle * yawFactor * Time.fixedDeltaTime, 0f);
         Quaternion pitchRotation = Quaternion.Euler(pitchAngle * pitchFactor * Time.fixedDeltaTime, 0f, 0f);
