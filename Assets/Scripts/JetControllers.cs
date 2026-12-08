@@ -91,10 +91,6 @@ public class JetControllers : MonoBehaviour
         jet.AddForce(forwardThrust * thrustFactor * transform.forward, ForceMode.Acceleration);
         //transform.Translate(Vector3.forward * forwardThrust * thrustFactor * Time.deltaTime);
 
-        Vector3 pos = transform.position;
-        pos.y = Mathf.Max(pos.y, 0);
-        transform.position = pos;
-
         Debug.Log(forwardThrust * thrustFactor * transform.forward);
 
         Quaternion yawRotation = Quaternion.Euler(0f, yawInput * yawFactor * Time.fixedDeltaTime, 0f);
