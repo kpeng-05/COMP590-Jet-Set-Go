@@ -1,3 +1,4 @@
+using Oculus.Platform.Models;
 using UnityEngine;
 
 [DisallowMultipleComponent]
@@ -50,6 +51,7 @@ public class JetControllers : MonoBehaviour
     private void Start()
     {
         jet = GetComponent<Rigidbody>();
+        jet.maxLinearVelocity = 75f;
 
         if (calibrateOnStart)
         {
@@ -75,6 +77,8 @@ public class JetControllers : MonoBehaviour
         yawInput = MapAngle(AngleOnAxis(leftAngles, yawAxis), invertYaw);
         pitchInput = MapAngle(AngleOnAxis(rightAngles, pitchAxis), invertPitch);
         rollInput = MapAngle(AngleOnAxis(rightAngles, rollAxis), invertRoll);
+
+        Debug.Log("forwardThrust: " + forwardThrust + "thrustAxis: " + thrustAxis);
     }
 
     private void FixedUpdate()
@@ -84,7 +88,10 @@ public class JetControllers : MonoBehaviour
             return;
         }
 
-        jet.AddForce(forwardThrust * thrustFactor * transform.forward, ForceMode.Force);
+        jet.AddForce(forwardThrust * thrustFactor * transform.forward, ForceMode.Acceleration);
+        //transform.Translate(Vector3.forward * forwardThrust * thrustFactor * Time.deltaTime);
+
+        Debug.Log(forwardThrust * thrustFactor * transform.forward);
 
         Quaternion yawRotation = Quaternion.Euler(0f, yawInput * yawFactor * Time.fixedDeltaTime, 0f);
         Quaternion pitchRotation = Quaternion.Euler(pitchInput * pitchFactor * Time.fixedDeltaTime, 0f, 0f);
