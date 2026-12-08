@@ -33,7 +33,7 @@ public class JetControllers : MonoBehaviour
     [SerializeField] private bool invertRoll;
 
     [Header("Flight response")]
-    [SerializeField] private float thrustFactor = 100f;
+    [SerializeField] private float thrustFactor = 10f;
     [SerializeField] private float yawFactor = 25f;
     [SerializeField] private float pitchFactor = 25f;
     [SerializeField] private float rollFactor = 25f;

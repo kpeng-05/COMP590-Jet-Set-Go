@@ -13,6 +13,7 @@ public class JetRace : MonoBehaviour
     private readonly HashSet<RaceZone> passed = new HashSet<RaceZone>();
     private Rigidbody jet;
     private JetControllers controls;
+    private JetAudio sounds;
     private Vector3 spawnPosition;
     private Quaternion spawnRotation;
     private int checkpointCount;
@@ -22,6 +23,7 @@ public class JetRace : MonoBehaviour
     {
         jet = GetComponent<Rigidbody>();
         controls = GetComponent<JetControllers>();
+        sounds = GetComponent<JetAudio>();
         jet.collisionDetectionMode = CollisionDetectionMode.ContinuousDynamic;
         spawnPosition = transform.position;
         spawnRotation = transform.rotation;
@@ -56,6 +58,7 @@ public class JetRace : MonoBehaviour
             case RaceZone.Type.Finish:
                 if (passed.Count < checkpointCount) break;
                 Freeze();
+                if (sounds) sounds.PlayFinish();
                 winPanel.SetActive(true);
                 break;
         }
@@ -71,6 +74,7 @@ public class JetRace : MonoBehaviour
     private IEnumerator Crash()
     {
         Freeze();
+        if (sounds) sounds.PlayCrash();
         yield return Fade(0f, 1f);
         yield return Respawn();
     }
